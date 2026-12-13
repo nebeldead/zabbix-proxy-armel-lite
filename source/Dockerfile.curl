@@ -1,0 +1,122 @@
+# syntax=docker/dockerfile:1
+# SPDX-License-Identifier: AGPL-3.0-only
+
+ARG BASE_IMAGE=arm32v5/debian@sha256:738e7188fbb3cb8bd7bbbbc9365d5cb7c63146946e307df78ef82a4e2c6ec684
+
+FROM --platform=linux/arm/v5 ${BASE_IMAGE} AS builder
+
+ARG BUILD_JOBS=4
+
+ENV DEBIAN_FRONTEND=noninteractive
+ENV CFLAGS="-Os -march=armv5te -mfloat-abi=soft"
+ENV CXXFLAGS="-Os -march=armv5te -mfloat-abi=soft"
+
+RUN test "$(dpkg --print-architecture)" = "armel"
+
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        build-essential \
+        autoconf \
+        automake \
+        libtool \
+        pkg-config \
+        ca-certificates \
+        libssl-dev \
+        zlib1g-dev \
+        libc-ares-dev \
+        libatomic1 \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY sources/curl/curl-7.88.1/ /usr/src/curl/
+
+WORKDIR /usr/src/curl
+
+RUN patch --batch --reverse --fuzz=0 -p1 < debian/patches/99_nss.patch && \
+    patch --batch --reverse --fuzz=0 -p1 < debian/patches/90_gnutls.patch && \
+    autoreconf -fi
+
+RUN ./configure \
+    --prefix=/opt/curl-lite \
+    --enable-option-checking=fatal \
+    --enable-shared \
+    --disable-static \
+    --disable-debug \
+    --disable-curldebug \
+    --enable-symbol-hiding \
+    --enable-versioned-symbols \
+    --disable-dependency-tracking \
+    --enable-http \
+    --enable-proxy \
+    --enable-ipv6 \
+    --enable-ares \
+    --disable-threaded-resolver \
+    --enable-unix-sockets \
+    --enable-crypto-auth \
+    --enable-http-auth \
+    --enable-cookies \
+    --enable-mime \
+    --enable-dateparse \
+    --enable-headers-api \
+    --enable-hsts \
+    --disable-ftp \
+    --disable-file \
+    --disable-ldap \
+    --disable-ldaps \
+    --disable-rtsp \
+    --disable-dict \
+    --disable-telnet \
+    --disable-tftp \
+    --disable-pop3 \
+    --disable-imap \
+    --disable-smb \
+    --disable-smtp \
+    --disable-gopher \
+    --disable-mqtt \
+    --disable-ntlm \
+    --disable-ntlm-wb \
+    --disable-tls-srp \
+    --disable-manual \
+    --disable-libcurl-option \
+    --disable-doh \
+    --disable-alt-svc \
+    --disable-websockets \
+    --with-openssl \
+    --with-zlib \
+    --without-brotli \
+    --without-zstd \
+    --without-gssapi \
+    --without-libpsl \
+    --without-libgsasl \
+    --without-libssh2 \
+    --without-libssh \
+    --without-librtmp \
+    --without-libidn2 \
+    --without-nghttp2 \
+    --without-nghttp3 \
+    --without-ngtcp2 \
+    --without-quiche \
+    --without-msh3 \
+    --with-ca-bundle=/etc/ssl/certs/ca-certificates.crt \
+    --without-ca-path \
+    --with-zsh-functions-dir=/opt/curl-lite/share/zsh/site-functions \
+    --with-fish-functions-dir=/opt/curl-lite/share/fish/vendor_completions.d
+
+RUN make -j${BUILD_JOBS}
+
+RUN make install
+
+RUN strip --strip-unneeded \
+    /opt/curl-lite/lib/libcurl.so.4.8.0 \
+    /opt/curl-lite/bin/curl
+
+RUN /opt/curl-lite/bin/curl --version && \
+    ldd /opt/curl-lite/lib/libcurl.so.4 && \
+    readelf -h /opt/curl-lite/lib/libcurl.so.4 && \
+    readelf -A /opt/curl-lite/lib/libcurl.so.4
+
+RUN ls -lh /opt/curl-lite/lib/ && \
+    du -sh /opt/curl-lite/
+
+ENV PATH="/opt/curl-lite/bin:${PATH}"
+ENV PKG_CONFIG_PATH="/opt/curl-lite/lib/pkgconfig"
+ENV LD_LIBRARY_PATH="/opt/curl-lite/lib"

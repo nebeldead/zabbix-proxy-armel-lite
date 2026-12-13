@@ -1,0 +1,15 @@
+*.tar
+*.tar.gz
+*.tar.xz
+*.tar.bz2
+*.log
+*.tmp
+*.bak
+*.pem
+*.key
+.env
+.env.*
+__pycache__/
+dist/
+dist-*/
+image/

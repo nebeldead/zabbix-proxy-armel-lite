@@ -1,0 +1,94 @@
+# syntax=docker/dockerfile:1
+# SPDX-License-Identifier: AGPL-3.0-only
+
+ARG BASE_IMAGE=arm32v5/debian@sha256:738e7188fbb3cb8bd7bbbbc9365d5cb7c63146946e307df78ef82a4e2c6ec684
+
+FROM --platform=linux/arm/v5 ${BASE_IMAGE} AS builder
+
+ARG BUILD_JOBS=4
+ARG ZABBIX_VERSION=7.4.16
+
+ENV DEBIAN_FRONTEND=noninteractive
+ENV CFLAGS="-Os -march=armv5te -mfloat-abi=soft"
+ENV CXXFLAGS="-Os -march=armv5te -mfloat-abi=soft"
+
+RUN test "$(dpkg --print-architecture)" = "armel"
+
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        build-essential \
+        autoconf \
+        automake \
+        libtool \
+        pkg-config \
+        ca-certificates \
+        libsqlite3-dev \
+        libsnmp-dev \
+        libssh2-1-dev \
+        zlib1g-dev \
+        libc-ares-dev \
+        libevent-dev \
+        libssl-dev \
+        libpcre2-dev \
+        libcap-dev \
+        libatomic1 \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY --from=curl_lite /opt/curl-lite/ /opt/curl-lite/
+
+ENV PATH="/opt/curl-lite/bin:${PATH}"
+ENV PKG_CONFIG_PATH="/opt/curl-lite/lib/pkgconfig"
+ENV LD_LIBRARY_PATH="/opt/curl-lite/lib"
+ENV CPPFLAGS="-I/opt/curl-lite/include"
+ENV LDFLAGS="-L/opt/curl-lite/lib"
+
+COPY --from=zabbix_source zabbix-7.4.16.tar.gz /tmp/zabbix.tar.gz
+
+RUN echo "0e2c391dc184acce8e34250e7326a51e19c8bcee31e67b8497f5526247ecd261  /tmp/zabbix.tar.gz" \
+    | sha256sum -c -
+
+RUN mkdir -p /usr/src/zabbix && \
+    tar -xzf /tmp/zabbix.tar.gz \
+        --strip-components=1 \
+        -C /usr/src/zabbix && \
+    rm /tmp/zabbix.tar.gz
+
+WORKDIR /usr/src/zabbix
+
+RUN ./configure \
+    --prefix=/opt/zabbix-lite \
+    --enable-option-checking=fatal \
+    --enable-proxy \
+    --enable-ipv6 \
+    --with-sqlite3 \
+    --with-net-snmp \
+    --with-ssh2 \
+    --with-zlib \
+    --with-ares \
+    --with-libevent \
+    --with-openssl \
+    --with-libcurl=/opt/curl-lite/bin/curl-config \
+    --with-libpcre2 \
+    --without-libxml2 \
+    --without-unixodbc \
+    --without-openipmi \
+    --without-libmodbus \
+    --without-ldap \
+    --disable-dependency-tracking
+
+RUN make -j${BUILD_JOBS}
+
+RUN make install
+
+RUN strip --strip-unneeded \
+    /opt/zabbix-lite/sbin/zabbix_proxy
+
+RUN /opt/zabbix-lite/sbin/zabbix_proxy --version
+
+RUN ldd /opt/zabbix-lite/sbin/zabbix_proxy && \
+    readelf -h /opt/zabbix-lite/sbin/zabbix_proxy && \
+    readelf -A /opt/zabbix-lite/sbin/zabbix_proxy && \
+    readelf -d /opt/zabbix-lite/sbin/zabbix_proxy
+
+RUN ls -lh /opt/zabbix-lite/sbin/ && \
+    du -sh /opt/zabbix-lite/

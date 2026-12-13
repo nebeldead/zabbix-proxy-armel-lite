@@ -1,0 +1,743 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "zabbix-proxy-armel-lite-7.4.16-v4",
+  "documentNamespace": "urn:uuid:37cc3433-b49b-4850-aba0-0ee25dc186e7",
+  "creationInfo": {
+    "created": "2026-12-13T14:46:02Z",
+    "creators": [
+      "Tool: zabbix-proxy-armel-lite-sbom-generator-1.0"
+    ]
+  },
+  "documentDescribes": [
+    "SPDXRef-Image"
+  ],
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-Image",
+      "name": "zabbix-proxy-armel-lite",
+      "versionInfo": "7.4.16-v4",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "packageFileName": "zabbix-proxy-7.4.16-armv5-armel-lite-v4.tar",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "1e97961271869b74e3b48af7132d6c1698306df02e5f0fe3462b4e037018fda1"
+        }
+      ],
+      "description": "Single-layer ARMv5TE soft-float Zabbix Proxy image for RAM-backed container deployments."
+    },
+    {
+      "SPDXID": "SPDXRef-Zabbix",
+      "name": "zabbix",
+      "versionInfo": "7.4.16",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:generic/zabbix@7.4.16"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Curl",
+      "name": "curl",
+      "versionInfo": "7.88.1-10+deb12u15",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "curl",
+      "copyrightText": "NOASSERTION",
+      "description": "Custom ARMEL build from Debian patched source. Selected TLS backend patches reversed; HTTP/HTTPS-only build using OpenSSL."
+    },
+    {
+      "SPDXID": "SPDXRef-Debian-busybox-static",
+      "name": "busybox-static",
+      "versionInfo": "1:1.35.0-4+deb12u1+b1",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "description": "Selected runtime files from Debian Bookworm package; source package: busybox; source version: 1:1.35.0-4+deb12u1",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:deb/debian/busybox-static@1%3A1.35.0-4%2Bdeb12u1%2Bb1?arch=armel&distro=bookworm"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Debian-ca-certificates",
+      "name": "ca-certificates",
+      "versionInfo": "20230311+deb12u1",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "description": "Selected runtime files from Debian Bookworm package; source package: ca-certificates; source version: 20230311+deb12u1",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:deb/debian/ca-certificates@20230311%2Bdeb12u1?arch=all&distro=bookworm"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Debian-dash",
+      "name": "dash",
+      "versionInfo": "0.5.12-2",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "description": "Selected runtime files from Debian Bookworm package; source package: dash; source version: 0.5.12-2",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:deb/debian/dash@0.5.12-2?arch=armel&distro=bookworm"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Debian-fping",
+      "name": "fping",
+      "versionInfo": "5.1-1",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "description": "Selected runtime files from Debian Bookworm package; source package: fping; source version: 5.1-1",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:deb/debian/fping@5.1-1?arch=armel&distro=bookworm"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Debian-iputils-ping",
+      "name": "iputils-ping",
+      "versionInfo": "3:20221126-1+deb12u1",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "description": "Selected runtime files from Debian Bookworm package; source package: iputils; source version: 3:20221126-1+deb12u1",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:deb/debian/iputils-ping@3%3A20221126-1%2Bdeb12u1?arch=armel&distro=bookworm"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Debian-libatomic1",
+      "name": "libatomic1",
+      "versionInfo": "12.2.0-14+deb12u1",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "description": "Selected runtime files from Debian Bookworm package; source package: gcc-12; source version: 12.2.0-14+deb12u1",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:deb/debian/libatomic1@12.2.0-14%2Bdeb12u1?arch=armel&distro=bookworm"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Debian-libc-ares2",
+      "name": "libc-ares2",
+      "versionInfo": "1.18.1-3",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "description": "Selected runtime files from Debian Bookworm package; source package: c-ares; source version: 1.18.1-3",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:deb/debian/libc-ares2@1.18.1-3?arch=armel&distro=bookworm"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Debian-libc6",
+      "name": "libc6",
+      "versionInfo": "2.36-9+deb12u14",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "description": "Selected runtime files from Debian Bookworm package; source package: glibc; source version: 2.36-9+deb12u14",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:deb/debian/libc6@2.36-9%2Bdeb12u14?arch=armel&distro=bookworm"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Debian-libcap-ng0",
+      "name": "libcap-ng0",
+      "versionInfo": "0.8.3-1+b3",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "description": "Selected runtime files from Debian Bookworm package; source package: libcap-ng; source version: 0.8.3-1",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:deb/debian/libcap-ng0@0.8.3-1%2Bb3?arch=armel&distro=bookworm"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Debian-libcap2",
+      "name": "libcap2",
+      "versionInfo": "1:2.66-4+deb12u3+b1",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "description": "Selected runtime files from Debian Bookworm package; source package: libcap2; source version: 1:2.66-4+deb12u3",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:deb/debian/libcap2@1%3A2.66-4%2Bdeb12u3%2Bb1?arch=armel&distro=bookworm"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Debian-libcap2-bin",
+      "name": "libcap2-bin",
+      "versionInfo": "1:2.66-4+deb12u3+b1",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "description": "Selected runtime files from Debian Bookworm package; source package: libcap2; source version: 1:2.66-4+deb12u3",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:deb/debian/libcap2-bin@1%3A2.66-4%2Bdeb12u3%2Bb1?arch=armel&distro=bookworm"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Debian-libevent-core-2.1-7",
+      "name": "libevent-core-2.1-7",
+      "versionInfo": "2.1.12-stable-8",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "description": "Selected runtime files from Debian Bookworm package; source package: libevent; source version: 2.1.12-stable-8",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:deb/debian/libevent-core-2.1-7@2.1.12-stable-8?arch=armel&distro=bookworm"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Debian-libevent-extra-2.1-7",
+      "name": "libevent-extra-2.1-7",
+      "versionInfo": "2.1.12-stable-8",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "description": "Selected runtime files from Debian Bookworm package; source package: libevent; source version: 2.1.12-stable-8",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:deb/debian/libevent-extra-2.1-7@2.1.12-stable-8?arch=armel&distro=bookworm"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Debian-libevent-pthreads-2.1-7",
+      "name": "libevent-pthreads-2.1-7",
+      "versionInfo": "2.1.12-stable-8",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "description": "Selected runtime files from Debian Bookworm package; source package: libevent; source version: 2.1.12-stable-8",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:deb/debian/libevent-pthreads-2.1-7@2.1.12-stable-8?arch=armel&distro=bookworm"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Debian-libidn2-0",
+      "name": "libidn2-0",
+      "versionInfo": "2.3.3-1+b1",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "description": "Selected runtime files from Debian Bookworm package; source package: libidn2; source version: 2.3.3-1",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:deb/debian/libidn2-0@2.3.3-1%2Bb1?arch=armel&distro=bookworm"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Debian-libpcre2-8-0",
+      "name": "libpcre2-8-0",
+      "versionInfo": "10.42-1",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "description": "Selected runtime files from Debian Bookworm package; source package: pcre2; source version: 10.42-1",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:deb/debian/libpcre2-8-0@10.42-1?arch=armel&distro=bookworm"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Debian-libreadline8",
+      "name": "libreadline8",
+      "versionInfo": "8.2-1.3",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "description": "Selected runtime files from Debian Bookworm package; source package: readline; source version: 8.2-1.3",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:deb/debian/libreadline8@8.2-1.3?arch=armel&distro=bookworm"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Debian-libsnmp40",
+      "name": "libsnmp40",
+      "versionInfo": "5.9.3+dfsg-2+deb12u1",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "description": "Selected runtime files from Debian Bookworm package; source package: net-snmp; source version: 5.9.3+dfsg-2+deb12u1",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:deb/debian/libsnmp40@5.9.3%2Bdfsg-2%2Bdeb12u1?arch=armel&distro=bookworm"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Debian-libsqlite3-0",
+      "name": "libsqlite3-0",
+      "versionInfo": "3.40.1-2+deb12u2",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "description": "Selected runtime files from Debian Bookworm package; source package: sqlite3; source version: 3.40.1-2+deb12u2",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:deb/debian/libsqlite3-0@3.40.1-2%2Bdeb12u2?arch=armel&distro=bookworm"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Debian-libssh2-1",
+      "name": "libssh2-1",
+      "versionInfo": "1.10.0-3+b1",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "description": "Selected runtime files from Debian Bookworm package; source package: libssh2; source version: 1.10.0-3",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:deb/debian/libssh2-1@1.10.0-3%2Bb1?arch=armel&distro=bookworm"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Debian-libssl3",
+      "name": "libssl3",
+      "versionInfo": "3.0.20-1~deb12u2",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "description": "Selected runtime files from Debian Bookworm package; source package: openssl; source version: 3.0.20-1~deb12u2",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:deb/debian/libssl3@3.0.20-1~deb12u2?arch=armel&distro=bookworm"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Debian-libtinfo6",
+      "name": "libtinfo6",
+      "versionInfo": "6.4-4",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "description": "Selected runtime files from Debian Bookworm package; source package: ncurses; source version: 6.4-4",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:deb/debian/libtinfo6@6.4-4?arch=armel&distro=bookworm"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Debian-libunistring2",
+      "name": "libunistring2",
+      "versionInfo": "1.0-2",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "description": "Selected runtime files from Debian Bookworm package; source package: libunistring; source version: 1.0-2",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:deb/debian/libunistring2@1.0-2?arch=armel&distro=bookworm"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Debian-netbase",
+      "name": "netbase",
+      "versionInfo": "6.4",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "description": "Selected runtime files from Debian Bookworm package; source package: netbase; source version: 6.4",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:deb/debian/netbase@6.4?arch=all&distro=bookworm"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Debian-snmp",
+      "name": "snmp",
+      "versionInfo": "5.9.3+dfsg-2+deb12u1",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "description": "Selected runtime files from Debian Bookworm package; source package: net-snmp; source version: 5.9.3+dfsg-2+deb12u1",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:deb/debian/snmp@5.9.3%2Bdfsg-2%2Bdeb12u1?arch=armel&distro=bookworm"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Debian-sqlite3",
+      "name": "sqlite3",
+      "versionInfo": "3.40.1-2+deb12u2",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "description": "Selected runtime files from Debian Bookworm package; source package: sqlite3; source version: 3.40.1-2+deb12u2",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:deb/debian/sqlite3@3.40.1-2%2Bdeb12u2?arch=armel&distro=bookworm"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Debian-tini",
+      "name": "tini",
+      "versionInfo": "0.19.0-1+b3",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "description": "Selected runtime files from Debian Bookworm package; source package: tini; source version: 0.19.0-1",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:deb/debian/tini@0.19.0-1%2Bb3?arch=armel&distro=bookworm"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Debian-util-linux",
+      "name": "util-linux",
+      "versionInfo": "2.38.1-5+deb12u3",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "description": "Selected runtime files from Debian Bookworm package; source package: util-linux; source version: 2.38.1-5+deb12u3",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u3?arch=armel&distro=bookworm"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Debian-zlib1g",
+      "name": "zlib1g",
+      "versionInfo": "1:1.2.13.dfsg-1",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "description": "Selected runtime files from Debian Bookworm package; source package: zlib; source version: 1:1.2.13.dfsg-1",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:deb/debian/zlib1g@1%3A1.2.13.dfsg-1?arch=armel&distro=bookworm"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-Image",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Zabbix"
+    },
+    {
+      "spdxElementId": "SPDXRef-Image",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Curl"
+    },
+    {
+      "spdxElementId": "SPDXRef-Image",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Debian-busybox-static"
+    },
+    {
+      "spdxElementId": "SPDXRef-Image",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Debian-ca-certificates"
+    },
+    {
+      "spdxElementId": "SPDXRef-Image",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Debian-dash"
+    },
+    {
+      "spdxElementId": "SPDXRef-Image",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Debian-fping"
+    },
+    {
+      "spdxElementId": "SPDXRef-Image",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Debian-iputils-ping"
+    },
+    {
+      "spdxElementId": "SPDXRef-Image",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Debian-libatomic1"
+    },
+    {
+      "spdxElementId": "SPDXRef-Image",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Debian-libc-ares2"
+    },
+    {
+      "spdxElementId": "SPDXRef-Image",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Debian-libc6"
+    },
+    {
+      "spdxElementId": "SPDXRef-Image",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Debian-libcap-ng0"
+    },
+    {
+      "spdxElementId": "SPDXRef-Image",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Debian-libcap2"
+    },
+    {
+      "spdxElementId": "SPDXRef-Image",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Debian-libcap2-bin"
+    },
+    {
+      "spdxElementId": "SPDXRef-Image",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Debian-libevent-core-2.1-7"
+    },
+    {
+      "spdxElementId": "SPDXRef-Image",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Debian-libevent-extra-2.1-7"
+    },
+    {
+      "spdxElementId": "SPDXRef-Image",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Debian-libevent-pthreads-2.1-7"
+    },
+    {
+      "spdxElementId": "SPDXRef-Image",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Debian-libidn2-0"
+    },
+    {
+      "spdxElementId": "SPDXRef-Image",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Debian-libpcre2-8-0"
+    },
+    {
+      "spdxElementId": "SPDXRef-Image",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Debian-libreadline8"
+    },
+    {
+      "spdxElementId": "SPDXRef-Image",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Debian-libsnmp40"
+    },
+    {
+      "spdxElementId": "SPDXRef-Image",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Debian-libsqlite3-0"
+    },
+    {
+      "spdxElementId": "SPDXRef-Image",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Debian-libssh2-1"
+    },
+    {
+      "spdxElementId": "SPDXRef-Image",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Debian-libssl3"
+    },
+    {
+      "spdxElementId": "SPDXRef-Image",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Debian-libtinfo6"
+    },
+    {
+      "spdxElementId": "SPDXRef-Image",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Debian-libunistring2"
+    },
+    {
+      "spdxElementId": "SPDXRef-Image",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Debian-netbase"
+    },
+    {
+      "spdxElementId": "SPDXRef-Image",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Debian-snmp"
+    },
+    {
+      "spdxElementId": "SPDXRef-Image",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Debian-sqlite3"
+    },
+    {
+      "spdxElementId": "SPDXRef-Image",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Debian-tini"
+    },
+    {
+      "spdxElementId": "SPDXRef-Image",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Debian-util-linux"
+    },
+    {
+      "spdxElementId": "SPDXRef-Image",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Debian-zlib1g"
+    }
+  ]
+}

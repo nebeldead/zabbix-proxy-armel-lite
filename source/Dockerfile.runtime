@@ -1,0 +1,47 @@
+# syntax=docker/dockerfile:1
+# SPDX-License-Identifier: AGPL-3.0-only
+
+FROM zabbix_builder AS runtime-builder
+
+USER root
+
+WORKDIR /
+
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        busybox-static \
+        dash \
+        fping \
+        iputils-ping \
+        libcap2-bin \
+        ca-certificates \
+        util-linux \
+        netbase \
+        snmp \
+        sqlite3 \
+        tini \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN echo "========== RUNTIME TOOLS ==========" && \
+    command -v busybox && \
+    command -v dash && \
+    command -v fping && \
+    command -v ping && \
+    command -v setcap && \
+    command -v setpriv && \
+    command -v snmpget && \
+    command -v snmpwalk && \
+    command -v sqlite3 && \
+    command -v tini
+
+RUN echo "========== RUNTIME TOOL SIZES ==========" && \
+    ls -lh \
+        /bin/busybox \
+        /bin/dash \
+        /usr/bin/fping \
+        /usr/bin/ping \
+        /usr/bin/setpriv \
+        /usr/bin/snmpget \
+        /usr/bin/snmpwalk \
+        /usr/bin/sqlite3 \
+        /usr/bin/tini
